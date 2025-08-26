@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pastel To-Do List</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background: #f8f1f4; /* Light pastel pink */
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .wrapper {
+        background: #ffffff;
+        width: 380px;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 26px;
+        color: #d48ca6; /* Pastel pink tone */
+    }
+
+    #text {
+        width: 65%;
+        padding: 12px;
+        border: 2px solid #dcd6f7; /* Light pastel lavender */
+        border-radius: 8px;
+        font-size: 16px;
+        outline: none;
+        transition: 0.3s ease;
+        background: #fafafa;
+    }
+
+    #text:focus {
+        border-color: #a29bfe; /* Soft pastel purple */
+        box-shadow: 0 0 8px rgba(162,155,254,0.4);
+    }
+
+    button {
+        padding: 12px 18px;
+        border: none;
+        border-radius: 8px;
+        background-color: #d48ca6; /* Pastel pink button */
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        margin-left: 8px;
+        transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #c06c8d; /* Slightly darker pink */
+        transform: scale(1.05);
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+        max-height: 250px;
+        overflow-y: auto;
+    }
+
+    li {
+        background: #f6f6f6; /* Light grey pastel */
+        padding: 12px;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        font-size: 16px;
+        animation: fadeIn 0.4s ease-in;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    li button {
+        background-color: #f7a4a4; /* Soft pastel red for delete */
+        padding: 6px 10px;
+        font-size: 14px;
+        border-radius: 6px;
+    }
+
+    li button:hover {
+        background-color: #e57373; /* Slightly darker pastel red */
+    }
+
+    .clear-btn {
+        background-color: #a2d5f2; /* Pastel blue */
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .clear-btn:hover {
+        background-color: #7ec8e3;
+    }
+</style>
+</head>
+<body>
+<div class="wrapper">
+    <h1>To-Do List</h1>
+    <input id="text" type="text" placeholder="Enter a task">
+    <button onclick="add()">Add</button>
+    <ul id="container"></ul>
+    <button class="clear-btn" onclick="clearAll()">Clear All</button>
+</div>
+
+<script>
+    var ul = document.getElementById("container");
+    var text = document.getElementById("text");
+
+    function add() {
+        if (text.value.trim() === "") {
+            alert("Please enter a task!");
+            return;
+        }
+        var listitem = document.createElement('li');
+        listitem.innerHTML = text.value + " <button onclick='deletee(event)'>Delete</button>";
+        ul.append(listitem);
+        text.value = "";
+    }
+
+    function deletee(event) {
+        event.target.parentElement.remove();
+    }
+
+    function clearAll() {
+        ul.innerHTML = "";
+    }
+</script>
+</body>
+</html>
+
